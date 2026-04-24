@@ -14,5 +14,8 @@ I added the experiental [DeviceOutput](https://pschatzmann.github.io/TinyGPU/cla
 
 ### Rendering as H264
 
-With the help of the [ESP32S3-H264 library](https://github.com/pschatzmann/ESP32S3-h264) you can view the output on the screen. 
+With the help of the [ESP32S3-H264 library](https://github.com/pschatzmann/ESP32S3-h264) you can view the output on the screen by rendering the output on an ESP32-S3.
+
+See [this example](https://github.com/pschatzmann/TinyGPU/blob/main/examples/wireframe-cube-h264/wireframe-cube-h264.ino)
+ 
 
