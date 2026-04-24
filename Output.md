@@ -14,6 +14,6 @@ I added the experiental [DeviceOutput](https://pschatzmann.github.io/TinyGPU/cla
 
 ### Rendering as H264
 
-With the help of the [ESP32S3-H264 library](https://github.com/pschatzmann/ESP32S3-h264) you can view the output on the screen: 
+With the help of the [ESP32S3-H264 library](https://github.com/pschatzmann/ESP32S3-h264) you can view the output on the screen. 
 
 ![Watch Wireframe](docs/rotating-cube.gif)
