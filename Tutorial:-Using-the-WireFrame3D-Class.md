@@ -1,5 +1,5 @@
 
-The `WireFrame3D` class in TinyGPU enables you to render simple 3D wireframe shapes (like cubes, axes, grids, and spheres) onto any TinyGPU-compatible surface. This tutorial covers how to create, render, and save meshes.
+The [WireFrame3D](https://pschatzmann.github.io/TinyGPU/classtinygpu_1_1WireFrame3D.html) class in TinyGPU enables you to render simple 3D wireframe shapes (like cubes, axes, grids, and spheres) onto any TinyGPU-compatible surface. This tutorial covers how to create, render, and save meshes.
 
 
 ## 1. Include the Required Headers
