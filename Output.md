@@ -9,6 +9,8 @@ Useful accessors are:
 - `size()` for total byte size
 
 This separation keeps the drawing API independent from any specific display controller or transport.
+I added the experiental DeviceOutput class should should support different output devices.
+
 
 ### Rendering as H264
 
