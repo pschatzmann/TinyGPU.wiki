@@ -1,1 +1,1 @@
-- Output
+- [Output](https://github.com/pschatzmann/TinyGPU/wiki/Output)
