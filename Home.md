@@ -1,2 +1,2 @@
 - [Output](https://github.com/pschatzmann/TinyGPU/wiki/Output)
-- [Wireframe Tutorial]()
+- [Wireframe Tutorial](https://github.com/pschatzmann/TinyGPU/wiki/Tutorial:-Using-the-WireFrame3D-Class)
