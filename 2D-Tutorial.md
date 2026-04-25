@@ -50,14 +50,7 @@ surface.drawSprite(sprite, x, y);
 ------------------------------------------------------------------------
 
 ## Color Formats
-Color formats define how an individual pixel is stored. It is a template parameter to the classes mentioned above where the default is RGB565.
-
-so 
-```C++
-FrameBuffer fb
-FrameBuffer<RGB565>fb
-```
-are identical and you can give any of the color format mentioned below as parameter if you want to work with other formats.
+Color formats define how an individual pixel is stored. 
 
 ### RGB565
 
@@ -75,6 +68,18 @@ are identical and you can give any of the color format mentioned below as parame
 ### RGB888
 
 -   24-bit color (8 bits each channel)
+
+### How to use
+
+The color format is a template parameter to the classes mentioned so far where the default is RGB565.
+
+so 
+```C++
+FrameBuffer fb
+FrameBuffer<RGB565>fb
+```
+are identical. 
+You can give any of the color format mentioned as parameter if you want to work with other formats.
 
 ------------------------------------------------------------------------
 
@@ -131,7 +136,7 @@ Since it is quite tedious to use the type parameters for color formats, the foll
 ### FrameBuffer Types
 | Alias | Underlying Type |
 |-------|----------------|
-| `FrameBufferRGB565` | `FrameBuffer<RGB565>` (defined twice in source) |
+| `FrameBufferRGB565` | `FrameBuffer<RGB565>` |
 | `FrameBufferRGB666` | `FrameBuffer<RGB666>` |
 | `FrameBufferRGB888` | `FrameBuffer<RGB888>` |
 | `FrameBufferBGR565` | `FrameBuffer<BGR565>` |
