@@ -23,7 +23,7 @@ surface.drawPixel(x, y, color);
 
 ## FrameBuffer
 
-A **FrameBuffer** represents the display output.
+A **FrameBuffer** is a Surface that represents the display output.
 
 ### Example
 
