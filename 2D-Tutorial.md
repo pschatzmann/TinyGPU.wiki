@@ -116,6 +116,65 @@ while (true) {
     fb.update();
 }
 ```
+------------------------------------------------------------------------
+
+## Type Aliases
+Since it is quite tedious to use the type parameters for color formats, the following types have been predefined:
+### Surface Types
+| Alias | Underlying Type |
+|-------|----------------|
+| `SurfaceRGB565` | `Surface<RGB565>` |
+| `SurfaceRGB666` | `Surface<RGB666>` |
+| `SurfaceRGB888` | `Surface<RGB888>` |
+| `SurfaceBGR565` | `Surface<BGR565>` |
+
+### FrameBuffer Types
+| Alias | Underlying Type |
+|-------|----------------|
+| `FrameBufferRGB565` | `FrameBuffer<RGB565>` (defined twice in source) |
+| `FrameBufferRGB666` | `FrameBuffer<RGB666>` |
+| `FrameBufferRGB888` | `FrameBuffer<RGB888>` |
+| `FrameBufferBGR565` | `FrameBuffer<BGR565>` |
+
+### Sprite Types
+| Alias | Underlying Type |
+|-------|----------------|
+| `SpriteRGB565` | `Sprite<RGB565>` |
+| `SpriteRGB666` | `Sprite<RGB666>` |
+| `SpriteRGB888` | `Sprite<RGB888>` |
+| `SpriteBGR565` | `Sprite<BGR565>` |
+
+### LinePrinter Types
+| Alias | Underlying Type |
+|-------|----------------|
+| `LinePrinterRGB565` | `LinePrinter<RGB565>` |
+| `LinePrinterRGB666` | `LinePrinter<RGB666>` |
+| `LinePrinterRGB888` | `LinePrinter<RGB888>` |
+| `LinePrinterBGR565` | `LinePrinter<BGR565>` |
+
+### BitmapFont Types
+| Alias | Underlying Type |
+|-------|----------------|
+| `BitmapFontRGB565` | `BitmapFont<RGB565>` |
+| `BitmapFontRGB666` | `BitmapFont<RGB666>` |
+| `BitmapFontRGB888` | `BitmapFont<RGB888>` |
+| `BitmapFontBGR565` | `BitmapFont<BGR565>` |
+
+### IFont Types
+| Alias | Underlying Type |
+|-------|----------------|
+| `IFontRGB565` | `IFont<RGB565>` |
+| `IFontRGB666` | `IFont<RGB666>` |
+| `IFontRGB888` | `IFont<RGB888>` |
+| `IFontBGR565` | `IFont<BGR565>` |
+
+### WireFrame3D Types
+| Alias | Underlying Type |
+|-------|----------------|
+| `WireFrame3D_RGB565` | `WireFrame3D<RGB565>` |
+| `WireFrame3D_RGB666` | `WireFrame3D<RGB666>` |
+| `WireFrame3D_RGB888` | `WireFrame3D<RGB888>` |
+
 
 ------------------------------------------------------------------------
 
