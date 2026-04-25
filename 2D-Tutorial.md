@@ -187,5 +187,5 @@ Since it is quite tedious to use the type parameters for color formats, the foll
 
 -   Surface = drawing buffer
 -   FrameBuffer = Surface + sprite manager
--   Sprite = Surface (reusable image)
--   Color formats affect memory and quality
+-   Sprite = synonym for Surface (with the intention of a reusable image)
+-   Color format represent a pixel
