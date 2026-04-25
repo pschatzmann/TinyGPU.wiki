@@ -122,6 +122,6 @@ while (true) {
 ## Summary
 
 -   Surface = drawing buffer
--   FrameBuffer = display + sprite manager
+-   FrameBuffer = Surface + sprite manager
 -   Sprite = reusable image
 -   Color formats affect memory and quality
