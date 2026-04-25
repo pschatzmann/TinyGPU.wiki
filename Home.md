@@ -1,3 +1,3 @@
 - [2D Tutorial](https://github.com/pschatzmann/TinyGPU/wiki/2D-Tutorial)
-- [Output](https://github.com/pschatzmann/TinyGPU/wiki/Output)
 - [Wireframe 3D Tutorial](https://github.com/pschatzmann/TinyGPU/wiki/Tutorial:-Using-the-WireFrame3D-Class)
+- [Output](https://github.com/pschatzmann/TinyGPU/wiki/Output)
