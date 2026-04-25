@@ -14,7 +14,7 @@ A **Surface** is a 2D pixel buffer you can draw into.
 ### Example
 
 ``` cpp
-Surface surface(width, height);
+Surface surface(width, height,FontRGB565);
 surface.clear(color);
 surface.drawPixel(x, y, color);
 ```
@@ -28,7 +28,7 @@ A **FrameBuffer** is a Surface that represents the display output.
 ### Example
 
 ``` cpp
-FrameBuffer fb(display);
+FrameBuffer fb(width, height,FontRGB565);
 fb.clear(color);
 fb.drawSurface(surface);
 fb.update();
@@ -43,7 +43,7 @@ A **Sprite** is a reusable image.
 ### Example
 
 ``` cpp
-Sprite sprite(width, height);
+Sprite sprite(width, height, FontRGB565);
 surface.drawSprite(sprite, x, y);
 ```
 
