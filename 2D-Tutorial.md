@@ -15,6 +15,7 @@ A **Surface** is a 2D pixel buffer you can draw into. The coordinate (0,0) is in
 
 ``` cpp
 Surface surface(width, height,FontRGB565);
+surface.begin();
 surface.clear(color);
 surface.drawPixel(x, y, color);
 CartesianView view(surface);
@@ -31,9 +32,9 @@ A **FrameBuffer** is a Surface that represents the display output.
 
 ``` cpp
 FrameBuffer fb(width, height,FontRGB565);
+fb.begin();
 fb.clear(color);
-fb.drawSurface(surface);
-fb.update();
+fb.drawSprite(x, y, surface);
 ```
 
 ------------------------------------------------------------------------
