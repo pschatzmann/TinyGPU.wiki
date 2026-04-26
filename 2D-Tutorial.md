@@ -9,7 +9,7 @@ RGB888) - FrameBuffer sprite operations
 
 ## Surface
 
-A **Surface** is a 2D pixel buffer you can draw into. The coordinate (0,0) is in the uppler left corner. If you want to use a coordinate system where (0,0) is in the lower left corder you can wrap the surface with a CartesianView!
+A **Surface** is a 2D pixel buffer you can draw into. The coordinate (0,0) is in the uppler left corner. 
 
 ### Example
 
@@ -23,6 +23,20 @@ view.drawPixel(x, y, color);
 ```
 
 ------------------------------------------------------------------------
+## CartesionView
+
+If you want to use a coordinate system where (0,0) is in the lower left corder you can wrap the surface with a CartesianView!
+
+### Example
+
+``` cpp
+Surface surface(width, height,FontRGB565);
+CartesianView view(surface);
+view.drawPixel(x, y, color);
+```
+
+------------------------------------------------------------------------
+
 
 ## FrameBuffer
 
