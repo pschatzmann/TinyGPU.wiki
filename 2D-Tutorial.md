@@ -67,7 +67,7 @@ surface.drawSprite(sprite, x, y);
 ------------------------------------------------------------------------
 
 ## Color Formats
-Color formats define how an individual pixel is stored. 
+Color formats define how an individual pixel is storing the color information. 
 
 ### RGB565
 
