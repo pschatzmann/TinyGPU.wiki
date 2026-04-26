@@ -9,7 +9,7 @@ RGB888) - FrameBuffer sprite operations
 
 ## Surface
 
-A **Surface** is a 2D pixel buffer you can draw into.
+A **Surface** is a 2D pixel buffer you can draw into. The coordinate (0,0) is in the uppler left corner. If you want to use a coordinate system where (0,0) is in the lower left corder you can wrap the surface with a CartesianView!
 
 ### Example
 
