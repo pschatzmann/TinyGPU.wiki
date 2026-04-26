@@ -179,6 +179,7 @@ Since it is quite tedious to use the type parameters for color formats, the foll
 | `WireFrame3D_RGB565` | `WireFrame3D<RGB565>` |
 | `WireFrame3D_RGB666` | `WireFrame3D<RGB666>` |
 | `WireFrame3D_RGB888` | `WireFrame3D<RGB888>` |
+| `WireFrame3D_BGR565` | `WireFrame3D<BGR565>` |
 
 
 ------------------------------------------------------------------------
