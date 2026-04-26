@@ -34,7 +34,7 @@ A **FrameBuffer** is a Surface that represents the display output.
 FrameBuffer fb(width, height,FontRGB565);
 fb.begin();
 fb.clear(color);
-fb.drawSprite(x, y, surface);
+fb.drawRect(x, y, dx, dy, color);
 ```
 
 ------------------------------------------------------------------------
