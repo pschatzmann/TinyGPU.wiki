@@ -17,6 +17,7 @@ A **Surface** is a 2D pixel buffer you can draw into. The coordinate (0,0) is in
 Surface surface(width, height,FontRGB565);
 surface.clear(color);
 surface.drawPixel(x, y, color);
+CartesianView view(surface);
 ```
 
 ------------------------------------------------------------------------
