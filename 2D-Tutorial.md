@@ -18,6 +18,7 @@ Surface surface(width, height,FontRGB565);
 surface.clear(color);
 surface.drawPixel(x, y, color);
 CartesianView view(surface);
+view.drawPixel(x, y, color);
 ```
 
 ------------------------------------------------------------------------
