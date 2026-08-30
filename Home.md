@@ -3,3 +3,4 @@
 - [Output](https://github.com/pschatzmann/TinyGPU/wiki/Output)
 - [Display Drivers](https://github.com/pschatzmann/TinyGPU/wiki/Display-Drivers)
 - [Touch Support](https://github.com/pschatzmann/TinyGPU/wiki/Touch-Support)
+- [Predefined Boards](https://github.com/pschatzmann/TinyGPU/wiki/Predefined-Boards)
