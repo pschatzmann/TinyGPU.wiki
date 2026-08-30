@@ -2,3 +2,4 @@
 - [Wireframe 3D Tutorial](https://github.com/pschatzmann/TinyGPU/wiki/Tutorial:-Using-the-WireFrame3D-Class)
 - [Output](https://github.com/pschatzmann/TinyGPU/wiki/Output)
 - [Display Drivers](https://github.com/pschatzmann/TinyGPU/wiki/Display-Drivers)
+- [Touch Support](https://github.com/pschatzmann/TinyGPU/wiki/Touch-Support)
