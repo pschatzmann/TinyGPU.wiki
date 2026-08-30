@@ -62,7 +62,7 @@ NS4168/NS4150 codecs and amps referenced below.
 
 Class: `LCDBoardESP32S3_2_8Display` (aliases `FBBA0125_002`, `ESP32S3HosyondLCD`)
 
-![ESP32-S3 2.8" Display](https://www.lcdwiki.com/images/d/d7/ES3C28P-03.png)
+<img src="https://www.lcdwiki.com/images/d/d7/ES3C28P-03.png" alt="ESP32-S3 2.8&quot; Display" width="400">
 
 - **Display**: ILI9341, 240x320, SPI - CS=10 DC=46 SCK=12 MOSI=11 MISO=13
   BL=45. RST is tied to the board's EN line (no dedicated reset pin). Color
@@ -82,7 +82,7 @@ Class: `LCDBoardESP32S3_2_8Display` (aliases `FBBA0125_002`, `ESP32S3HosyondLCD`
 
 Class: `LCDBoardGuitionESP32S3_4_3Display` (alias `JC4827W543C_I`)
 
-![Guition ESP32-S3 4.3" Capacitive Touch Display](https://devices.esphome.io/_astro/guition-jc4827w543c.B-ZcWGnM_25kTMs.webp)
+<img src="https://devices.esphome.io/_astro/guition-jc4827w543c.B-ZcWGnM_25kTMs.webp" alt="Guition ESP32-S3 4.3&quot; Capacitive Touch Display" width="400">
 
 - **Display**: NV3041A, 480x272, QSPI - CS=45 SCLK=47 D0=21 D1=48 D2=40
   D3=39 BL=1, 32MHz.
@@ -101,7 +101,7 @@ Also sold as "ESP32 Arduino LVGL WiFi&Bluetooth Development Board, 2.4" LCD
 TFT Module". This is the board TinyGPU's own examples (e.g. `color-test`)
 are tested against.
 
-![ESP32 Cheap Yellow Display](https://pschatzmann.github.io/Resources/img/s-l500.png)
+<img src="https://pschatzmann.github.io/Resources/img/s-l500.png" alt="ESP32 Cheap Yellow Display" width="400">
 
 - **Display**: ILI9341, 240x320, SPI - CS=15 DC=2 SCK=14 MOSI=13 MISO=12
   RST=-1 BL=27.
@@ -120,7 +120,7 @@ where the Arduino-ESP32 core ships `esp_lcd_mipi_dsi.h` (the ESP32-P4).
 Despite the class name (kept for historical/API-compatibility reasons),
 the chip on this board is an ESP32-P4, not an ESP32-H4.
 
-![Guition ESP32-P4 4.3" Capacitive Touch Display](https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/pic/productmanager-productpic/9f2edf60fa8c11f0aef03747cedb56c9/Directory/1_1769414232150.webp)
+<img src="https://www.guition.com/icms/upload/fb081940d6fc11f09850077a33e1404f/pic/productmanager-productpic/9f2edf60fa8c11f0aef03747cedb56c9/Directory/1_1769414232150.webp" alt="Guition ESP32-P4 4.3&quot; Capacitive Touch Display" width="400">
 
 - **Display**: ST7701, 480x800, MIPI-DSI (native portrait).
 - **Touch**: GT911, I2C - shares the codec's I2C bus (SCL=8 SDA=7),
