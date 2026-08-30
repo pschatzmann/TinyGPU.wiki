@@ -11,6 +11,8 @@ Useful accessors are:
 This separation keeps the drawing API independent from any specific display controller or transport.
 I added the experiental [DeviceOutput](https://pschatzmann.github.io/TinyGPU/classtinygpu_1_1DeviceOutput.html) class should should support different output devices.
 
+The DeviceOutput requires a DeviceDriver: This is described in the next chapter.
+
 
 ### Rendering as H264
 
