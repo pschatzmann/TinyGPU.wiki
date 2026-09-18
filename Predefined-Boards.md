@@ -25,6 +25,8 @@ the current platform automatically:
 
 - **ESP32 / ESP32-S3 / ESP32-P4** → `LCDBoardsESP32.h` (real hardware boards,
   listed below)
+- **STM32 (STM32duino/`Arduino_Core_STM32`)** → `LCDBoardsSTM32.h` (real
+  hardware boards, listed below)
 - **Desktop with SDL2 available** → `LCDBoardsSDL.h` (`LCDBoardDesktopSDL` /
   `DesktopSDL`) - opens an SDL2 window and maps the mouse to touch, so
   sketches written against `LCDBoard` run unmodified on a desktop for
@@ -55,6 +57,7 @@ NS4168/NS4150 codecs and amps referenced below.
 | `LCDBoardGuitionESP32S3_4_3Display` (`JC4827W543C_I`) | NV3041A, 480x272, QSPI | GT911, I2C | NS4168 amp, speaker-out only (I2S) | Guition ESP32-S3 4.3" Capacitive Touch Display |
 | `LCDBoardGuitionESP32_LVGL_2_4Display` (`ESP32_2432S028R`, `ESP32CheapYellowDisplay`) | ILI9341, 240x320, SPI | CST816S, I2C | Built-in mono amp via internal DAC (analog, no I2S) | ESP32 Cheap Yellow Display |
 | `LCDBoardGuitionESP32H4_4_3Display` (`JC4880P443C_I_W`) | ST7701, 480x800, MIPI-DSI | GT911, I2C | ES8311 codec + NS4150 amp, speaker-out only (I2S) | Guition ESP32-P4 4.3" Capacitive Touch Display; requires `TINYGPU_HAS_ESP_LCD_DSI`; also has WiFi SDIO + SD_MMC pins and a battery ADC |
+| `LCDBoardWeActMiniSTM32H750` (`MiniSTM32H750`, `MiniSTM32H7xx`) | ST7735, 160x80, hardware SPI4 | none | none | WeAct MiniSTM32H7xx (STM32H750VBT6/STM32H743VIT6), bundled ribbon/FPC-mounted 0.96" TFT |
 | `LCDBoardDesktopSDL` (`DesktopSDL`) | SDL2 window, size set at construction (default 320x240) | Mouse-as-touch (`TouchDriverSDL`) | none | Desktop-only, no hardware required |
 | `LCDBoardTFTeSPI` | Whatever `User_Setup.h` configures | Optional, via TFT_eSPI | none tracked | Works on any platform TFT_eSPI supports |
 
@@ -136,6 +139,43 @@ the chip on this board is an ESP32-P4, not an ESP32-H4.
   the TF card socket's LDO channel is recorded but not currently driven),
   and a `battery()` method returning charge percentage (0-100) via the
   board's ADC.
+
+## WeAct MiniSTM32H7xx (STM32H750VBT6/STM32H743VIT6)
+
+Class: `LCDBoardWeActMiniSTM32H750` (aliases `MiniSTM32H750`, `MiniSTM32H7xx`)
+
+<img src="https://raw.githubusercontent.com/WeActStudio/MiniSTM32H7xx/master/Images/STM32H750VB_1.jpg" alt="WeAct MiniSTM32H7xx" width="400">
+
+Build for FQBN `STMicroelectronics:stm32:GenH7:pnum=WeActMiniH750VBTX` (or
+the matching H743 `pnum`). This is the board's own bundled, ribbon/FPC-
+mounted 0.96" TFT - not a separate shield.
+
+- **Display**: ST7735, 160x80, hardware SPI4 - CS=PE11 DC=PE13 SCK=PE12
+  MOSI=PE14 RST=PE15, 15MHz (matches WeAct's own factory firmware's SPI4
+  clock). Panel init (offsets, MADCTL, display inversion) matches
+  Adafruit_ST7735's `INITR_MINI160x80_PLUGIN` tab, the variant meant for
+  ribbon/FPC-mounted mini panels like this one - not the plain
+  `INITR_MINI160x80` tab, which renders close but with wrong hues on this
+  exact panel. `writeCommand()` (see `ST7735DriverHardwareSPI` in
+  `LCDBoardsSTM32.h`) holds CS low continuously across a command byte and
+  its data bytes, which this panel needs - closing and reopening CS
+  between them makes it misparse the data as a new command.
+- **Backlight**: BL=PE10 (TIM1_CH2N, PWM-capable) - driven via
+  `analogWrite()` in `begin()`; a plain digital HIGH left the backlight
+  dark on real hardware.
+- **Touch/I2S/LED**: none on this board.
+
+Two STM32duino core quirks worth knowing if you build a similar board
+yourself:
+- Passing `NC` as `SPIClass`'s MISO pin hangs the core's `spi_transfer()`
+  forever (TXP/RXP flag never sets) for SPI4 on this board's custom
+  `PeripheralPins_WeActMiniH7xx.c` variant - worked around by giving
+  `SPIClass` a real but physically-unwired MISO pin (PE5) instead; this
+  panel has no MISO/SDO line at all.
+- SPI/Wire are separate libraries on STM32duino (unlike ESP32, where
+  they're part of the core), so `LCDBoardsSTM32.h` `#include`s them
+  explicitly - `Emulation.h`'s `__has_include` passthrough alone isn't
+  enough to get arduino-cli to add them as build dependencies.
 
 ## Desktop (SDL2)
 
