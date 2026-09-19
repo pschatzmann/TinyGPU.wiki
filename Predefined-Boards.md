@@ -58,6 +58,7 @@ NS4168/NS4150 codecs and amps referenced below.
 | `LCDBoardGuitionESP32_LVGL_2_4Display` (`ESP32_2432S028R`, `ESP32CheapYellowDisplay`) | ILI9341, 240x320, SPI | CST816S, I2C | Built-in mono amp via internal DAC (analog, no I2S) | ESP32 Cheap Yellow Display |
 | `LCDBoardGuitionESP32H4_4_3Display` (`JC4880P443C_I_W`) | ST7701, 480x800, MIPI-DSI | GT911, I2C | ES8311 codec + NS4150 amp, speaker-out only (I2S) | Guition ESP32-P4 4.3" Capacitive Touch Display; requires `TINYGPU_HAS_ESP_LCD_DSI`; also has WiFi SDIO + SD_MMC pins and a battery ADC |
 | `LCDBoardWeActMiniSTM32H750` (`MiniSTM32H750`, `MiniSTM32H7xx`) | ST7735, 160x80, hardware SPI4 | none | none | WeAct MiniSTM32H7xx (STM32H750VBT6/STM32H743VIT6), bundled ribbon/FPC-mounted 0.96" TFT |
+| `LCDBoardSTM32F723Discovery` (`STM32F723Discovery`) | ST7789H2, 240x240, FMC (8080-parallel) | FT6x06/FT3x67, via BSP | none tracked (codec is on SAI, not I2S) | STM32F723E-Discovery on-board LCD/touch; requires the separate [stm32f723-disco](https://github.com/pschatzmann/stm32f723-disco) library |
 | `LCDBoardDesktopSDL` (`DesktopSDL`) | SDL2 window, size set at construction (default 320x240) | Mouse-as-touch (`TouchDriverSDL`) | none | Desktop-only, no hardware required |
 | `LCDBoardTFTeSPI` | Whatever `User_Setup.h` configures | Optional, via TFT_eSPI | none tracked | Works on any platform TFT_eSPI supports |
 
@@ -176,6 +177,38 @@ yourself:
   they're part of the core), so `LCDBoardsSTM32.h` `#include`s them
   explicitly - `Emulation.h`'s `__has_include` passthrough alone isn't
   enough to get arduino-cli to add them as build dependencies.
+
+## STM32F723E-Discovery
+
+Class: `LCDBoardSTM32F723Discovery` (alias `STM32F723Discovery`)
+
+`#include <TinyGPU/Boards/LCDBoardsSTM32F723Discovery.h>` explicitly (not
+pulled in by `LCDBoards.h`'s platform dispatcher, since it targets one
+specific STM32 board rather than being a platform default - the same
+reason `LCDBoardsTFTeSPI.h` is opt-in). Requires the separate, optional
+[stm32f723-disco](https://github.com/pschatzmann/stm32f723-disco) Arduino
+library installed alongside TinyGPU, and the STM32duino
+"STMicroelectronics:stm32" core with board "Discovery" /
+STM32F723E-DISCOVERY (`pnum=DISCO_F723IE`).
+
+- **Display**: ST7789H2, 240x240, wired to the STM32F723 via its FMC
+  peripheral in 8080-parallel mode (not SPI/QSPI/DSI). Driven through
+  stm32f723-disco's `LCD` class, itself a thin wrapper around ST's
+  STM32Cube BSP `BSP_LCD_*` calls, which own the FMC init and panel
+  sequence for this exact board - deliberately not re-derived as a native
+  TinyGPU FMC bus driver, since getting the FMC bank/pin/timing mapping
+  wrong without real hardware to test against would be easy to get
+  subtly, silently wrong.
+- **Touch**: FT6x06/FT3x67 capacitive touch, auto-detected by the BSP
+  (stm32f723-disco's `TouchScreen` class, wrapping `BSP_TS_*`). Supports
+  up to two simultaneous touches.
+- **Audio**: on-board audio codec is driven over SAI, not I2S - `i2s()`
+  reports "not present" (every field -1). See stm32f723-disco's own
+  `Audio.h` for the SAI-based audio API.
+- **LED**: `LED_RED`/`LED_GREEN`/`USER_BTN` are ordinary Arduino digital
+  pins defined by the STM32duino board variant itself (use the standard
+  Arduino API directly) rather than pins this class tracks, so `led()`
+  likewise reports "not present".
 
 ## Desktop (SDL2)
 
