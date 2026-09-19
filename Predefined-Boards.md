@@ -182,6 +182,8 @@ yourself:
 
 Class: `LCDBoardSTM32F723Discovery` (alias `STM32F723Discovery`)
 
+<img src="https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/2325/STM32F723E-DISCO.JPG?hidebanner=true" alt="STM32F723E-Discovery" width="400">
+
 `#include <TinyGPU/Boards/LCDBoardsSTM32F723Discovery.h>` explicitly (not
 pulled in by `LCDBoards.h`'s platform dispatcher, since it targets one
 specific STM32 board rather than being a platform default - the same
